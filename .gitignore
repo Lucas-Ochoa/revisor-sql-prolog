@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Datos originales pesados (van en Drive, enlace en el README)
+datos/originales/*.csv
+*.db
+# Prolog
+*.qlf
