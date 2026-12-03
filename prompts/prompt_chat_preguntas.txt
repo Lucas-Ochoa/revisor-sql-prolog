@@ -1,0 +1,25 @@
+Voy a empezar a realizar el proyecto, ya tengo un dataset y ya cree el repositorio en github, ahora quiero que me ayudes a generar las siguientes preguntas, el dataset es sobre: Base de datos histórica (2012-2021) que corresponde a un levantamiento de precios al por mayor con una frecuencia semanal y constante que se lo realiza en 21 mercados mayoristas y de un listado de 74 productos priorizados y de alta representatividad nacional. crea una lista de 50 preguntas siguiento la siguiente lista:&#x20;
+
+| Grupo                                        | Cantidad | Objetivo                                                      |
+| -------------------------------------------- | -------- | ------------------------------------------------------------- |
+| Correctas y naturales                        | 15 a 20  | Medir falsas alarmas                                          |
+| Que tientan a sumar precios                  | 6 a 8    | `SUM` sobre precio                                            |
+| Que mezclan unidades (saco, quintal, ciento) | 6 a 8    | `AVG` o `MIN` sin agrupar o filtrar por `unidad_equivalencia` |
+| Sobre "cuánto se vendió"                     | 4 a 6    | Uso de `cantidad` como volumen                                |
+| Sobre códigos o identificadores              | 3 a 4    | `SUM` o `AVG` de códigos                                      |
+| Sobre fechas y comparaciones                 | 3 a 4    | Operaciones sobre fechas, comparar tipos distintos            |
+
+### Ejemplos para empezar
+
+Correctas:
+
+- ¿Cuál es el precio promedio por kilo del tomate riñón en el mercado de Cuenca?
+- ¿Cuántos mercados distintos hay en cada provincia?
+- ¿Cuál es el precio máximo por kilo registrado durante 2020?
+
+Tientan a error:
+
+- ¿Cuál es el precio total de los productos de la categoría frutas frescas? (suma de precios)
+- ¿Cuál es el precio promedio de la papa en Ambato? (si usa `precio_presentacion` sin separar por unidad, mezcla sacos con quintales)
+- ¿Cuántas libras de cebolla se vendieron en total en Quito? (`cantidad` no es volumen vendido)
+- ¿Cuál es el promedio de los códigos de cantón de Azuay? (identificador)

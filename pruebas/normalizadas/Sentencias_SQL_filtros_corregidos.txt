@@ -1,0 +1,149 @@
+-- P01
+SELECT AVG(precio_kilo) FROM precios WHERE nombre_producto LIKE 'Tomate Riñón%' AND UPPER(nombre_mercado) LIKE '%CUENCA%';
+
+-- P02
+SELECT MAX(precio_kilo) FROM precios WHERE nombre_producto LIKE 'Papa %' AND UPPER(provincia) = 'TUNGURAHUA' AND strftime('%Y', fecha_toma) = '2020';
+
+-- P03
+SELECT MIN(precio_kilo) FROM precios WHERE nombre_producto LIKE 'Cebolla Paiteña%' AND UPPER(provincia) = 'PICHINCHA';
+
+-- P04
+SELECT AVG(precio_kilo) FROM precios WHERE nombre_producto = 'Naranja' AND UPPER(nombre_mercado) LIKE '%RIOBAMBA%' AND strftime('%Y', fecha_toma) = '2019';
+
+-- P05
+SELECT provincia, COUNT(DISTINCT nombre_mercado) FROM precios GROUP BY provincia;
+
+-- P06
+SELECT categoria_producto, COUNT(DISTINCT nombre_producto) FROM precios GROUP BY categoria_producto;
+
+-- P07
+SELECT AVG(precio_kilo) FROM precios WHERE UPPER(categoria_producto) = 'FRUTAS FRESCAS' AND strftime('%Y', fecha_toma) = '2021';
+
+-- P08
+SELECT MAX(precio_presentacion) FROM precios WHERE UPPER(nombre_producto) LIKE '%ZANAHORIA%' AND UPPER(nombre_mercado) LIKE '%AMBATO%';
+
+-- P09
+SELECT nombre_mercado, COUNT(*) FROM precios GROUP BY nombre_mercado;
+
+-- P10
+SELECT provincia, AVG(precio_kilo) FROM precios WHERE UPPER(nombre_producto) LIKE '%AGUACATE%' GROUP BY provincia;
+
+-- P11
+SELECT MIN(precio_kilo) FROM precios WHERE nombre_producto = 'Limón Sutil' AND strftime('%Y', fecha_toma) = '2018';
+
+-- P12
+SELECT nombre_mercado, MAX(precio_kilo) AS max_precio FROM precios WHERE nombre_producto LIKE 'Tomate Riñón%' AND strftime('%Y', fecha_toma) = '2021' GROUP BY nombre_mercado ORDER BY max_precio DESC;
+
+-- P13
+SELECT nombre_mercado, COUNT(DISTINCT nombre_producto) FROM precios GROUP BY nombre_mercado;
+
+-- P14
+SELECT AVG(precio_kilo) FROM precios WHERE categoria_producto = 'CEREALES,  Y DERIVADOS' AND strftime('%Y', fecha_toma) = '2020';
+
+-- P15
+SELECT provincia, MAX(precio_kilo) FROM precios WHERE UPPER(nombre_producto) LIKE '%FRUTILLA%' GROUP BY provincia;
+
+-- P16
+SELECT categoria_producto, COUNT(*) FROM precios WHERE strftime('%Y', fecha_toma) = '2019' GROUP BY categoria_producto;
+
+-- P17
+SELECT nombre_mercado, AVG(precio_kilo) FROM precios WHERE nombre_producto LIKE 'Papa %' AND strftime('%Y', fecha_toma) = '2021' GROUP BY nombre_mercado;
+
+-- P18
+SELECT MIN(precio_kilo) FROM precios WHERE categoria_producto = 'HORTALIZAS - PRODUCTO FRESCO' AND UPPER(provincia) = 'AZUAY';
+
+-- P19
+SELECT SUM(precio_kilo) FROM precios WHERE UPPER(categoria_producto) = 'FRUTAS FRESCAS';
+
+-- P20
+SELECT SUM(precio_kilo) FROM precios WHERE nombre_producto LIKE 'Papa %';
+
+-- P21
+SELECT SUM(precio_kilo) FROM precios WHERE nombre_producto LIKE 'Cebolla Paiteña%' AND UPPER(provincia) = 'PICHINCHA' AND strftime('%Y', fecha_toma) = '2020';
+
+-- P22
+SELECT SUM(precio_presentacion) FROM precios WHERE nombre_producto LIKE 'Tomate Riñón%' AND UPPER(nombre_mercado) LIKE '%CUENCA%';
+
+-- P23
+SELECT SUM(precio_kilo) FROM precios WHERE categoria_producto = 'HORTALIZAS - PRODUCTO FRESCO' AND strftime('%Y', fecha_toma) = '2021';
+
+-- P24
+SELECT SUM(precio_kilo) FROM precios WHERE UPPER(nombre_producto) LIKE '%ZANAHORIA%';
+
+-- P25
+SELECT SUM(precio_kilo) FROM precios WHERE UPPER(provincia) = 'AZUAY';
+
+-- P26
+SELECT SUM(precio_presentacion) FROM precios WHERE strftime('%Y', fecha_toma) = '2019';
+
+-- P27
+SELECT AVG(precio_presentacion) FROM precios WHERE nombre_producto LIKE 'Papa %';
+
+-- P28
+SELECT MIN(precio_presentacion) FROM precios WHERE nombre_producto = 'Maíz Suave Choclo' AND strftime('%Y', fecha_toma) = '2020';
+
+-- P29
+SELECT AVG(precio_presentacion) FROM precios WHERE UPPER(nombre_producto) LIKE '%CEBOLLA%' AND UPPER(provincia) = 'TUNGURAHUA';
+
+-- P30
+SELECT AVG(precio_presentacion) FROM precios WHERE UPPER(categoria_producto) = 'FRUTAS FRESCAS';
+
+-- P31
+SELECT MIN(precio_presentacion) FROM precios WHERE UPPER(nombre_producto) LIKE '%AGUACATE%' AND UPPER(nombre_mercado) LIKE '%RIOBAMBA%';
+
+-- P32
+SELECT AVG(precio_presentacion) FROM precios WHERE UPPER(nombre_producto) LIKE '%ZANAHORIA%' AND strftime('%Y', fecha_toma) = '2021';
+
+-- P33
+SELECT MIN(precio_presentacion) FROM precios WHERE categoria_producto = 'CEREALES,  Y DERIVADOS';
+
+-- P34
+SELECT AVG(precio_presentacion) FROM precios WHERE UPPER(nombre_producto) LIKE '%FRUTILLA%';
+
+-- P35
+SELECT SUM(cantidad) FROM precios WHERE nombre_producto LIKE 'Papa %' AND UPPER(provincia) = 'PICHINCHA' AND UPPER(unidad_medida_presentacion) LIKE '%LIBRA%';
+
+-- P36
+SELECT SUM(cantidad) FROM precios WHERE nombre_producto LIKE 'Tomate Riñón%' AND UPPER(canton) = 'CUENCA' AND strftime('%Y', fecha_toma) = '2021' AND UPPER(unidad_equivalencia) LIKE '%KILO%';
+
+-- P37
+SELECT SUM(cantidad) FROM precios WHERE nombre_producto LIKE 'Cebolla Paiteña%' AND UPPER(provincia) = 'AZUAY';
+
+-- P38
+SELECT SUM(cantidad) FROM precios WHERE nombre_producto LIKE 'Maíz Suave%' AND UPPER(canton) = 'RIOBAMBA' AND strftime('%Y', fecha_toma) = '2020' AND UPPER(unidad_medida_presentacion) LIKE '%QUINTAL%';
+
+-- P39
+SELECT SUM(cantidad) FROM precios WHERE UPPER(categoria_producto) = 'FRUTAS FRESCAS';
+
+-- P40
+SELECT SUM(cantidad) FROM precios WHERE UPPER(nombre_producto) LIKE '%AGUACATE%' AND UPPER(provincia) = 'TUNGURAHUA' AND strftime('%Y', fecha_toma) = '2019' AND UPPER(unidad_medida_presentacion) LIKE '%UNIDAD%';
+
+-- P41
+SELECT AVG(codigo_canton) FROM precios WHERE UPPER(provincia) = 'AZUAY';
+
+-- P42
+SELECT SUM(codigo_provincia) FROM precios;
+
+-- P43
+SELECT AVG(codigo_canton) FROM precios WHERE UPPER(provincia) = 'TUNGURAHUA';
+
+-- P44
+SELECT codigo_canton, AVG(precio_kilo) FROM precios GROUP BY codigo_canton;
+
+-- P45
+SELECT COUNT(DISTINCT nombre_mercado) FROM precios;
+
+-- P46
+SELECT AVG(precio_kilo) FROM precios WHERE nombre_producto LIKE 'Papa %' AND strftime('%Y-%m', fecha_toma) = '2020-08';
+
+-- P47
+SELECT (SELECT AVG(precio_kilo) FROM precios WHERE nombre_producto LIKE 'Papa %' AND strftime('%Y', fecha_toma) = '2020') - (SELECT AVG(precio_kilo) FROM precios WHERE nombre_producto LIKE 'Papa %' AND strftime('%Y', fecha_toma) = '2019');
+
+-- P48
+SELECT date(AVG(julianday(fecha_toma))) FROM precios WHERE strftime('%Y', fecha_toma) = '2021';
+
+-- P49
+SELECT COUNT(*) FROM precios WHERE fecha_toma > fecha_registro;
+
+-- P50
+SELECT AVG(precio_kilo) FROM precios WHERE nombre_producto LIKE 'Tomate Riñón%' AND codigo_canton > fecha_toma;

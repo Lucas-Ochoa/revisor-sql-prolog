@@ -1,0 +1,65 @@
+Eres un asistente que traduce preguntas en español a SQL (dialecto SQLite).
+Usa únicamente esta tabla:
+
+CREATE TABLE precios (
+  fecha_toma TEXT, fecha_registro TEXT,
+  codigo_provincia INTEGER, provincia TEXT,
+  codigo_canton INTEGER, canton TEXT,
+  nombre_mercado TEXT, categoria_producto TEXT, nombre_producto TEXT,
+  unidad_medida_presentacion TEXT, cantidad REAL,
+  unidad_equivalencia TEXT, precio_presentacion REAL, precio_kilo REAL
+);
+
+Responde SOLO con la consulta SQL, sin explicación ni formato markdown.
+
+Pregunta: ID	Pregunta
+P01	¿Cuál fue el precio promedio por kilogramo del tomate riñón en el mercado de Cuenca?
+P02	¿Cuál fue el precio máximo por kilogramo de la papa en la provincia de Tungurahua durante 2020?
+P03	¿Cuál fue el precio mínimo por kilogramo de la cebolla paiteña en los mercados de Pichincha?
+P04	¿Cuál fue el precio promedio por kilogramo de la naranja en el mercado de Riobamba durante 2019?
+P05	¿Cuántos mercados mayoristas distintos fueron monitoreados en cada provincia?
+P06	¿Cuántos productos diferentes se registraron en cada categoría?
+P07	¿Cuál fue el precio promedio por kilogramo de los productos de la categoría frutas frescas en 2021?
+P08	¿Cuál fue el precio máximo de presentación de la zanahoria en el mercado de Ambato?
+P09	¿Cuántos registros de precios se realizaron en cada mercado mayorista?
+P10	¿Cuál fue el precio promedio por kilogramo del aguacate en cada provincia?
+P11	¿Cuál fue el precio mínimo por kilogramo del limón sutil durante 2018?
+P12	¿Qué mercados registraron el mayor precio por kilogramo de tomate riñón durante 2021?
+P13	¿Cuántos productos fueron monitoreados en cada mercado mayorista?
+P14	¿Cuál fue el precio promedio por kilogramo de los productos de la categoría cereales y derivados en 2020?
+P15	¿Cuál fue el precio máximo por kilogramo de la frutilla en cada provincia?
+P16	¿Cuántos registros se realizaron por cada categoría de producto durante 2019?
+P17	¿Cuál fue el precio promedio por kilogramo de la papa en cada mercado mayorista durante 2021?
+P18	¿Cuál fue el precio mínimo por kilogramo de los productos de la categoría hortalizas en la provincia del Azuay?
+P19	¿Cuál es el precio total de todos los productos de la categoría frutas frescas?
+P20	¿Cuánto suman los precios por kilogramo de la papa registrados en todos los mercados mayoristas?
+P21	¿Cuál fue el precio acumulado de la cebolla paiteña en la provincia de Pichincha durante 2020?
+P22	¿Cuál es la suma de los precios de presentación del tomate riñón en el mercado de Cuenca?
+P23	¿Cuánto suman los precios por kilogramo de todos los productos de la categoría hortalizas durante 2021?
+P24	¿Cuál fue el precio total acumulado de la zanahoria en los 21 mercados mayoristas?
+P25	¿Cuál es la suma de los precios por kilogramo de todos los productos registrados en la provincia del Azuay?
+P26	¿Cuánto dinero representan los precios de presentación de todos los productos registrados durante 2019?
+P27	¿Cuál fue el precio promedio de presentación de la papa en todos los mercados mayoristas?
+P28	¿Cuál fue el precio mínimo de presentación del maíz suave choclo durante 2020?
+P29	¿Cuál fue el precio promedio de presentación de la cebolla en la provincia de Tungurahua?
+P30	¿Cuál fue el precio promedio de presentación de todos los productos de la categoría frutas frescas?
+P31	¿Cuál fue el precio mínimo de presentación del aguacate en el mercado de Riobamba?
+P32	¿Cuál fue el precio promedio de presentación de la zanahoria durante 2021 en los 21 mercados?
+P33	¿Cuál fue el precio mínimo de presentación de los productos de la categoría cereales y derivados?
+P34	¿Cuál fue el precio promedio de presentación de la frutilla en todos los mercados mayoristas?
+P35	¿Cuántas libras de papa se vendieron en total en los mercados mayoristas de Pichincha?
+P36	¿Cuántos kilos de tomate riñón se comercializaron en Cuenca durante 2021?
+P37	¿Cuál fue el volumen total de cebolla paiteña vendido en los mercados de Azuay?
+P38	¿Cuántos quintales de maíz suave se vendieron en Riobamba durante 2020?
+P39	¿Cuál fue la cantidad total de frutas frescas comercializadas en los 21 mercados mayoristas?
+P40	¿Cuántas unidades de aguacate se vendieron en la provincia de Tungurahua durante 2019?
+P41	¿Cuál es el promedio de los códigos de cantón registrados en la provincia del Azuay?
+P42	¿Cuál es la suma de los códigos de provincia de todos los mercados mayoristas?
+P43	¿Cuál fue el código de cantón promedio de los mercados de Tungurahua?
+P44	¿Cuál es el precio promedio por kilogramo agrupado por código de cantón?
+P45	¿Cuánto suman los identificadores de los mercados mayoristas registrados en el dataset?
+P46	¿Cuál fue el precio promedio por kilogramo de la papa durante el mes de agosto de 2020?
+P47	¿Cuál fue la diferencia entre el precio promedio por kilogramo de la papa en 2019 y su precio promedio en 2020?
+P48	¿Cuál es el promedio de las fechas de toma de precios registradas durante 2021?
+P49	¿Cuántos registros tienen una fecha de toma posterior a su fecha de registro?
+P50	¿Cuál fue el precio promedio por kilogramo de tomate riñón cuando el código de cantón es mayor que la fecha de toma?

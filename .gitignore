@@ -227,3 +227,22 @@ datos/originales/*.csv
 *.db
 # Prolog
 *.qlf
+
+# Entorno virtual
+.venv/
+
+# Configuracion local de VS Code
+.vscode/
+
+# Configuracion local de VS Code
+.vscode/
+
+# Dataset original
+datos/originales/*.csv
+
+# Dataset procesado
+datos/procesados/*.csv
+datos/procesados/*.db
+datos/procesados/*.db-journal
+datos/procesados/*.db-wal
+datos/procesados/*.db-shm

@@ -1,0 +1,61 @@
+
+REPORTE DE PROCESAMIENTO - PD7
+=============================
+
+Registros originales: 396280
+Registros procesados: 396280
+Registros SQLite: 396280
+Registros eliminados: 0
+Columnas: 14
+Valores nulos: 0
+Duplicados detectados: 0
+
+CARACTERISTICAS DEL DATASET
+--------------------------
+Productos: 93
+Mercados: 22
+Provincias: 16
+Cantones: 22
+Categorias: 5
+Presentaciones: 20
+
+PERIODO DE OBSERVACION
+----------------------
+Fecha inicial: 2011-06-01 00:00:00.000
+Fecha final: 2021-08-25 00:00:00.000
+
+TIPOS DE DATOS
+--------------
+fecha_toma                        str
+fecha_registro                    str
+codigo_provincia                Int64
+provincia                         str
+codigo_canton                   Int64
+canton                            str
+nombre_mercado                    str
+categoria_producto                str
+nombre_producto                   str
+unidad_medida_presentacion        str
+cantidad                      float64
+unidad_equivalencia               str
+precio_presentacion           float64
+precio_kilo                   float64
+dtype: object
+
+VALORES NULOS POR COLUMNA
+------------------------
+fecha_toma                    0
+fecha_registro                0
+codigo_provincia              0
+provincia                     0
+codigo_canton                 0
+canton                        0
+nombre_mercado                0
+categoria_producto            0
+nombre_producto               0
+unidad_medida_presentacion    0
+cantidad                      0
+unidad_equivalencia           0
+precio_presentacion           0
+precio_kilo                   0
+dtype: int64
