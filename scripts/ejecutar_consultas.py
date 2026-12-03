@@ -65,40 +65,42 @@ conexion = sqlite3.connect(
 
 resultados = []
 
-# 5. Ejecutar ambas versiones de cada consulta
+# 5. Ejecutar solamente las consultas normalizadas
+
 try:
 
     for _, fila in consultas.iterrows():
-        for version in ["original", "normalizado"]:
-            sql = fila[f"sql_{version}"]
 
-            resultado = ejecutar_consulta(
-                conexion,
-                sql
-            )
+        sql = fila["sql_normalizado"]
 
-            resultados.append({
-                "id": fila["id"],
-                "pregunta": fila["pregunta"],
-                "grupo": fila["grupo"],
-                "version": version,
-                "sql": sql,
-                **resultado
-            })
+        resultado = ejecutar_consulta(
+            conexion,
+            sql
+        )
 
-            print(
-                fila["id"],
-                version,
-                "OK" if resultado["ejecuta"] else "ERROR"
-            )
+        resultados.append({
+            "id": fila["id"],
+            "pregunta": fila["pregunta"],
+            "grupo": fila["grupo"],
+            "version": "normalizado",
+            "sql": sql,
+            **resultado
+        })
+
+        print(
+            fila["id"],
+            "OK" if resultado["ejecuta"] else "ERROR"
+        )
+
 finally:
+
     conexion.close()
 
 
 # 6. Guardar los resultados
 tabla = pd.DataFrame(resultados)
 
-assert len(tabla) == 100
+assert len(tabla) == 50
 
 tabla.to_csv(
     ruta_resultados,
@@ -109,20 +111,19 @@ tabla.to_csv(
 
 
 # 7. Mostrar el resumen
+
 print("\nRESUMEN DE EJECUCION")
 print("====================")
 
-for version in ["original", "normalizado"]:
+ejecutadas = tabla[tabla["ejecuta"]]
 
-    registros = tabla[tabla["version"] == version]
-    ejecutadas = registros[registros["ejecuta"]]
-    con_datos = ejecutadas[ejecutadas["tiene_datos"]]
+con_datos = ejecutadas[ejecutadas["tiene_datos"]]
 
-    print("\nVersion:", version)
-    print("Total:", len(registros))
-    print("Ejecutadas:", len(ejecutadas))
-    print("Con datos:", len(con_datos))
-    print("Sin datos:", len(ejecutadas) - len(con_datos))
-    print("Errores SQL:", len(registros) - len(ejecutadas))
+print("Version: normalizado")
+print("Total:", len(tabla))
+print("Ejecutadas:", len(ejecutadas))
+print("Con datos:", len(con_datos))
+print("Sin datos:", len(ejecutadas) - len(con_datos))
+print("Errores SQL:", len(tabla) - len(ejecutadas))
 
 print("\nResultados guardados correctamente.")

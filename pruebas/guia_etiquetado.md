@@ -37,7 +37,7 @@ El dataset contiene observaciones de precios de productos agrícolas en mercados
 - Las operaciones sobre precios deben evaluarse considerando su finalidad.
 - Agrupar por identificadores es válido.
 - Una consulta puede presentar varios tipos de errores.
-- Las consultas originales y normalizadas deben evaluarse por separado.
+- La evaluación humana y automática se realizará exclusivamente sobre las 50 consultas normalizadas. Las consultas originales se conservarán como evidencia del proceso de generación mediante inteligencia artificial.
 - Los grupos experimentales no determinan automáticamente la clasificación.
 - Debe distinguirse entre errores detectables desde el SQL y errores que requieren conocer la pregunta original.
 
@@ -50,5 +50,8 @@ La clasificación consensuada constituirá la referencia humana para evaluar el 
 
 ## 7. Conservación de evidencia
 
-Las consultas originales no serán modificadas. Las versiones normalizadas se conservarán como un conjunto experimental complementario.
+Las consultas originales generadas mediante inteligencia artificial se conservarán sin modificaciones.
+Antes de realizar la evaluación experimental, se normalizaron los filtros textuales para corregir problemas relacionados con nombres de productos, categorías y caracteres especiales.
+La normalización conserva las operaciones y los posibles errores semánticos que constituyen el objeto de estudio.
+El conjunto experimental estará conformado por las 50 consultas normalizadas, sobre las cuales se realizará tanto la evaluación humana como la evaluación automática mediante Prolog.
 Los resultados automáticos de SQLite no sustituirán la evaluación semántica humana.
