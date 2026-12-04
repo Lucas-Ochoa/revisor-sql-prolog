@@ -43,10 +43,17 @@ El dataset contiene observaciones de precios de productos agrícolas en mercados
 
 ## 6. Procedimiento de evaluación
 
-Dos integrantes evaluarán independientemente cada consulta, considerando la pregunta, la sentencia SQL y el significado de las columnas.
-Cada evaluador registrará su clasificación, los códigos de error encontrados y una justificación.
-En caso de desacuerdo, los integrantes discutirán el caso hasta establecer una clasificación consensuada.
-La clasificación consensuada constituirá la referencia humana para evaluar el revisor implementado en Prolog.
+Los integrantes del proyecto realizarán conjuntamente la evaluación semántica de las 50 consultas SQL normalizadas.
+Para cada consulta se analizará la pregunta original, la sentencia SQL, el significado de las columnas involucradas y los resultados obtenidos mediante SQLite.
+Los integrantes discutirán la validez de las operaciones realizadas hasta alcanzar una clasificación consensuada.
+Para cada consulta se registrarán los siguientes campos:
+
+- **clasificacion_final:** clasificación semántica consensuada.
+- **tipo_error:** código o códigos de los errores identificados.
+- **justificacion_final:** explicación de la clasificación asignada.
+
+Las clasificaciones consensuadas constituirán la referencia humana para evaluar el desempeño del revisor semántico implementado en Prolog.
+La evaluación humana se realizará antes de conocer los resultados del revisor automático, con el propósito de evitar que estos influyan en las decisiones de los integrantes.
 
 ## 7. Conservación de evidencia
 

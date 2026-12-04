@@ -34,13 +34,6 @@ columnas = [
 etiquetas = datos[columnas].copy()
 
 # Agregar los campos de evaluacion humana
-etiquetas["evaluador1"] = ""
-etiquetas["errores_evaluador1"] = ""
-etiquetas["justificacion_evaluador1"] = ""
-
-etiquetas["evaluador2"] = ""
-etiquetas["errores_evaluador2"] = ""
-etiquetas["justificacion_evaluador2"] = ""
 
 etiquetas["clasificacion_final"] = ""
 etiquetas["tipo_error"] = ""
