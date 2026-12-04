@@ -5,12 +5,49 @@
 :- ensure_loaded('reglas.pl').
 :- ensure_loaded('contexto.pl').
 :- ensure_loaded('reglas_filtros.pl').
+:- ensure_loaded('reglas_intencion.pl').
 
 % Predicado principal
 % revisar_sql(SQL, Resultados).
 revisar_sql(SQL, Resultados) :-
     analizar_sql(SQL, Estructura),
     revisar_consulta(Estructura, Resultados).
+
+% Revisar SQL considerando la pregunta original.
+
+revisar_sql(Pregunta,SQL,Resultados) :-
+    analizar_sql(
+        SQL,
+        Estructura
+    ),
+    revisar_consulta(
+        Estructura,
+        ResultadosIniciales
+    ),
+    interpretar_pregunta(
+        Pregunta,
+        Intenciones
+    ),
+    obtener_operaciones(
+        Estructura,
+        Operaciones
+    ),
+    ajustar_resultados_intencion(
+        Intenciones,
+        ResultadosIniciales,
+        ResultadosAjustados
+    ),
+    revisar_correspondencia(
+        Intenciones,
+        Operaciones,
+        ResultadosCorrespondencia
+    ),
+    append(
+        ResultadosAjustados,
+        ResultadosCorrespondencia,
+        Lista
+    ),
+    sort(Lista, Resultados).
 
 % Revisar todos los componentes de una consulta.
 revisar_consulta(
@@ -452,3 +489,40 @@ obtener_contexto(
     []
 ) :-
     atom(Tabla).
+
+
+explicar_revision(
+    Pregunta,
+    SQL,
+    explicacion(
+        Intenciones,
+        Operaciones,
+        ResultadosIniciales,
+        ResultadosFinales
+    )
+) :-
+    analizar_sql(
+        SQL,
+        Estructura
+    ),
+
+    interpretar_pregunta(
+        Pregunta,
+        Intenciones
+    ),
+
+    obtener_operaciones(
+        Estructura,
+        Operaciones
+    ),
+
+    revisar_consulta(
+        Estructura,
+        ResultadosIniciales
+    ),
+
+    revisar_sql(
+        Pregunta,
+        SQL,
+        ResultadosFinales
+    ).
