@@ -1,5 +1,7 @@
 % BASE DE CONOCIMIENTO DEL DATASET MAG
 
+:- encoding(utf8).
+
 % tabla(Nombre).
 % Nombre de la tabla utilizada en la base de datos
 tabla(precios).
@@ -29,7 +31,7 @@ columna(precios, precio_presentacion, real, precio_presentacion).
 columna(precios, precio_kilo, real, precio_unitario).
 
 % dominio(TipoSemantico, Dominio).
-% Con la finalidad de conocer a qué dominio pertenece una columna
+% Con la finalidad de conocer a quï¿½ dominio pertenece una columna
 
 dominio(fecha_observacion, temporal).
 dominio(fecha_registro, temporal).
@@ -49,7 +51,7 @@ dominio(precio_presentacion, monetario).
 dominio(precio_unitario, monetario).
 
 
-% Operaciones que se utilizarán en las consultas
+% Operaciones que se utilizarï¿½n en las consultas
 
 % Operaciones de agregacion.
 agregacion(sum).
@@ -107,7 +109,7 @@ dominio_columna(Tabla, Columna, Dominio) :-
     tipo_semantico(Tabla, Columna, Tipo),
     dominio(Tipo, Dominio).
 
-% Determinar si una columna es numérica
+% Determinar si una columna es numï¿½rica
 tipo_numerico(integer).
 tipo_numerico(real).
 
@@ -138,7 +140,7 @@ incompatibles(temporal, peso).
 
 incompatibles(monetario, peso).
 
-% En añadimos reglas en caso de que se consulte los dominios en sentido
+% En aï¿½adimos reglas en caso de que se consulte los dominios en sentido
 % contrario
 dominios_incompatibles(D1, D2) :- incompatibles(D1, D2).
 dominios_incompatibles(D1, D2) :- incompatibles(D2, D1).

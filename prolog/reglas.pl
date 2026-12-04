@@ -1,3 +1,5 @@
+:- encoding(utf8).
+
 :- ensure_loaded('conocimiento.pl').
 
 % Para E01: Suma de precios que requiere justificacion.
@@ -14,7 +16,7 @@ advertencia_semantica(Tabla, Operacion, Columna, e02) :-
 advertencia_semantica(Tabla, sum, Columna, e03) :-
     tipo_semantico(Tabla, Columna, peso_presentacion).
 
-% Para E04: Operaciones aritméticas injustificadas sobre
+% Para E04: Operaciones aritmï¿½ticas injustificadas sobre
 % identificadores. error_semantico(Tabla, Operacion, Columna, Codigo).
 error_semantico(Tabla, Operacion, Columna, e04) :-
     aritmetica(Operacion),
