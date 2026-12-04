@@ -2,8 +2,8 @@
 
 % Para lograr identificar caracteres especiales
 :- encoding(utf8).
-% Se usa debido a que se usa el predicado token en varios lugares del
-% archivo y no marque error.
+% Esta directiva evita una advertencia de prolog por tener las cláusulas
+% de token//1 distribuidas en diferentes secciones.
 :- discontiguous token//1.
 
 
