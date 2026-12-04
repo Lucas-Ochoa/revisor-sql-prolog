@@ -148,3 +148,10 @@ dominios_incompatibles(D1, D2) :- incompatibles(D2, D1).
 operacion_presentacion(avg).
 operacion_presentacion(min).
 operacion_presentacion(max).
+
+
+% Caracteristicas necesarias para comparar
+% precios por presentacion.
+caracteristica_presentacion(nombre_producto).
+caracteristica_presentacion(unidad_equivalencia).
+caracteristica_presentacion(cantidad).

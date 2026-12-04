@@ -3,6 +3,7 @@
 :- encoding(utf8).
 :- ensure_loaded('gramatica.pl').
 :- ensure_loaded('reglas.pl').
+:- ensure_loaded('contexto.pl').
 
 % Predicado principal
 % revisar_sql(SQL, Resultados).
@@ -21,12 +22,37 @@ revisar_consulta(
     ),
     Resultados
 ) :-
-    revisar_expresiones(Tabla, Seleccion, R1),
-    revisar_condicion(Tabla, Condicion, R2),
-    revisar_expresiones(Tabla, Agrupacion, R3),
-    revisar_ordenamiento(Tabla, Ordenamiento, R4),
+    Contexto = contexto(
+        Tabla,
+        Condicion,
+        Agrupacion
+    ),
+    ContextoWhere = contexto(
+        Tabla,
+        Condicion,
+        []
+    ),
+    revisar_expresiones(
+        Contexto,
+        Seleccion,
+        R1
+    ),
+    revisar_condicion(
+        ContextoWhere,
+        Condicion,
+        R2
+    ),
+    revisar_expresiones(
+        ContextoWhere,
+        Agrupacion,
+        R3
+    ),
+    revisar_ordenamiento(
+        Contexto,
+        Ordenamiento,
+        R4
+    ),
     append([R1, R2, R3, R4], Resultados).
-
 
 % Revisar expresiones
 % Caso base: no quedan expresiones por revisar.
@@ -93,18 +119,26 @@ revisar_argumentos_operacion(
 % Revisar un operando
 % Aplicar las reglas cuando el operando es una columna.
 revisar_operando(
-    Tabla,
+    Contexto,
     Operacion,
     columna(Columna),
     Resultados
 ) :-
-    revisar_operacion_completa(
+    obtener_contexto(
+        Contexto,
+        Tabla,
+        Condicion,
+        Agrupacion
+    ),
+
+    revisar_operacion_contextual(
         Tabla,
         Operacion,
         Columna,
+        Condicion,
+        Agrupacion,
         Resultados
     ).
-
 
 % Revisar DISTINCT sin perder la operacion original.
 revisar_operando(
@@ -220,13 +254,21 @@ revisar_condicion(
 
 % Comparacion directa entre dos columnas.
 revisar_comparacion_directa(
-    Tabla,
+    Contexto,
     Operacion,
     columna(C1),
     columna(C2),
     Resultados
 ) :-
     !,
+
+    obtener_contexto(
+        Contexto,
+        Tabla,
+        _,
+        _
+    ),
+
     revisar_comparacion_completa(
         Tabla,
         Operacion,
@@ -373,3 +415,21 @@ columnas_expresion(columna(Columna), [Columna]) :-
 
 columnas_expresion(Expresion, Columnas) :-
     columnas_dependientes(Expresion, Columnas).
+
+
+obtener_contexto(
+    contexto(Tabla, Condicion, Agrupacion),
+    Tabla,
+    Condicion,
+    Agrupacion
+) :-
+    !.
+
+
+obtener_contexto(
+    Tabla,
+    Tabla,
+    sin_condicion,
+    []
+) :-
+    atom(Tabla).
