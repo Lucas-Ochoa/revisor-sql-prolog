@@ -271,3 +271,18 @@ revisar_operacion_contextual(
         ResultadosIniciales,
         Resultados
     ).
+
+
+% Recuperar una restriccion unica
+valor_restringido(Condicion, Columna, Valor) :-
+    findall(
+        V,
+        restriccion_igualdad(
+            Condicion,
+            Columna,
+            V
+        ),
+        Valores
+    ),
+
+    sort(Valores, [Valor]).

@@ -4,6 +4,7 @@
 :- ensure_loaded('gramatica.pl').
 :- ensure_loaded('reglas.pl').
 :- ensure_loaded('contexto.pl').
+:- ensure_loaded('reglas_filtros.pl').
 
 % Predicado principal
 % revisar_sql(SQL, Resultados).
@@ -47,12 +48,17 @@ revisar_consulta(
         Agrupacion,
         R3
     ),
-    revisar_ordenamiento(
+       revisar_ordenamiento(
         Contexto,
         Ordenamiento,
         R4
     ),
-    append([R1, R2, R3, R4], Resultados).
+    revisar_relaciones_filtros(
+        Tabla,
+        Condicion,
+        R5
+    ),
+    append([R1, R2, R3, R4, R5], Resultados).
 
 % Revisar expresiones
 % Caso base: no quedan expresiones por revisar.
@@ -237,20 +243,33 @@ revisar_condicion(_, sin_condicion, []).
 
 % Revisar una comparacion
 revisar_condicion(
-    Tabla,
+    Contexto,
     comparacion(Operacion, Izquierda, Derecha),
     Resultados
 ) :-
-    revisar_comparacion_directa(
+    obtener_contexto(
+        Contexto,
         Tabla,
+        _,
+        _
+    ),
+    revisar_comparacion_directa(
+        Contexto,
         Operacion,
         Izquierda,
         Derecha,
         R1
     ),
-    revisar_expresion(Tabla, Izquierda, R2),
-    revisar_expresion(Tabla, Derecha, R3),
-    append([R1, R2, R3], Resultados).
+    revisar_expresion(Contexto, Izquierda, R2),
+    revisar_expresion(Contexto, Derecha, R3),
+    revisar_filtro(
+        Tabla,
+        Operacion,
+        Izquierda,
+        Derecha,
+        R4
+    ),
+    append([R1, R2, R3, R4], Resultados).
 
 % Comparacion directa entre dos columnas.
 revisar_comparacion_directa(

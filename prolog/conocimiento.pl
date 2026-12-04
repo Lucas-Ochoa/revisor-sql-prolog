@@ -155,3 +155,17 @@ operacion_presentacion(max).
 caracteristica_presentacion(nombre_producto).
 caracteristica_presentacion(unidad_equivalencia).
 caracteristica_presentacion(cantidad).
+
+
+% Columnas cuyos valores se encuentran
+% representados en la base de conocimiento.
+
+columna_catalogo(codigo_provincia).
+columna_catalogo(provincia).
+columna_catalogo(codigo_canton).
+columna_catalogo(canton).
+columna_catalogo(nombre_mercado).
+columna_catalogo(categoria_producto).
+columna_catalogo(nombre_producto).
+columna_catalogo(unidad_medida_presentacion).
+columna_catalogo(unidad_equivalencia).
