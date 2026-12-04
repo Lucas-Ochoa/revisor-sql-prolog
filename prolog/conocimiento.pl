@@ -116,5 +116,35 @@ columna_numerica(Tabla, Columna) :-
     tipo_numerico(Tipo).
 
 
+% Tipos semanticos relacionados con precios.
+tipo_precio(precio_unitario).
+tipo_precio(precio_presentacion).
+
+% Determinar si una columna representa un precio.
+columna_precio(Tabla, Columna) :-
+    tipo_semantico(Tabla, Columna, Tipo),
+    tipo_precio(Tipo).
 
 
+% Dominios que no pueden ser compararse directamente
+% incompatibles(Dominio1, Dominio2).
+
+incompatibles(identificacion, temporal).
+incompatibles(identificacion, monetario).
+incompatibles(identificacion, peso).
+
+incompatibles(temporal, monetario).
+incompatibles(temporal, peso).
+
+incompatibles(monetario, peso).
+
+% En añadimos reglas en caso de que se consulte los dominios en sentido
+% contrario
+dominios_incompatibles(D1, D2) :- incompatibles(D1, D2).
+dominios_incompatibles(D1, D2) :- incompatibles(D2, D1).
+
+
+% Operaciones sensibles a diferencias de presentacion.
+operacion_presentacion(avg).
+operacion_presentacion(min).
+operacion_presentacion(max).
