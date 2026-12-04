@@ -1,6 +1,9 @@
 % ANALIZADOR SEMANTICO DE SQL
 
 :- encoding(utf8).
+
+:- discontiguous revisar_expresion/3.
+:- discontiguous revisar_condicion/3.
 :- ensure_loaded('gramatica.pl').
 :- ensure_loaded('reglas.pl').
 :- ensure_loaded('contexto.pl').
@@ -448,7 +451,7 @@ depende_de(Expresion, Dependencia) :-
         Dependencia
     ).
 
-% Recuperar todas las columnas de las que depende una expresión.
+% Recuperar todas las columnas de las que depende una expresiï¿½n.
 columnas_dependientes(Expresion, Columnas) :-
     findall(
         Columna,

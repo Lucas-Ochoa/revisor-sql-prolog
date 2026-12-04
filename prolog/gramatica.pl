@@ -2,8 +2,10 @@
 
 % Reconocer caracteres especiales
 :- encoding(utf8).
-% Cargar el analizador léxico
+% Cargar el analizador lÃ©xico
 :- ensure_loaded('analizador_lexico.pl').
+
+:- discontiguous expresion_basica//1.
 
 % Predicado principal para analizar una sentencia
 % analizar_sql(SentenciaSQL, Estructura).
@@ -148,7 +150,7 @@ expresion_basica(negativo(Expresion)) -->
     expresion_basica(Expresion).
 
 
-% Argumentos, si es uno o más, además de la funcion DISTINCT
+% Argumentos, si es uno o mÃ¡s, ademÃ¡s de la funcion DISTINCT
 argumentos_sql([distinto(Expresion)]) -->
     [reservada(distinct)],
     expresion_sql(Expresion).
@@ -164,7 +166,7 @@ resto_argumentos([Argumento|Resto]) -->
 
 resto_argumentos([]) --> [].
 
-% En caso de que el select tenga más de una columna
+% En caso de que el select tenga mÃ¡s de una columna
 seleccion_sql([Elemento|Resto]) -->
     elemento_seleccion(Elemento),
     resto_seleccion(Resto).
@@ -202,7 +204,7 @@ condicion_simple(comparacion(Operacion, Izquierda, Derecha)) -->
     comparador_sql(Operacion),
     expresion_sql(Derecha).
 
-% Reconocer múltiples condiciones mediante AND u OR
+% Reconocer mÃºltiples condiciones mediante AND u OR
 
 % Condiciones mediante OR.
 condicion_sql(Condicion) -->
@@ -243,7 +245,7 @@ where_sql(Condicion) -->
 where_sql(sin_condicion) --> [].
 
 
-% Añadir alias a alguna columna del select
+% AÃ±adir alias a alguna columna del select
 % Reconocer un elemento de la seleccion.
 elemento_seleccion(Elemento) -->
     expresion_sql(Expresion),

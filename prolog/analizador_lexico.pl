@@ -2,7 +2,7 @@
 
 % Para lograr identificar caracteres especiales
 :- encoding(utf8).
-% Esta directiva evita una advertencia de prolog por tener las cláusulas
+% Esta directiva evita una advertencia de prolog por tener las clï¿½usulas
 % de token//1 distribuidas en diferentes secciones.
 :- discontiguous token//1.
 

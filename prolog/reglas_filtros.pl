@@ -45,7 +45,7 @@ valor_en_otra_columna(
 
 % Reglas de igualdad
 
-% Caso 1: columna fuera del catálogo
+% Caso 1: columna fuera del catï¿½logo
 revisar_valor(_, Columna, _, []) :-
     \+ columna_catalogo(Columna),
     !.
@@ -55,7 +55,7 @@ revisar_valor(Tabla,Columna,Valor,[]) :-
     valor_registrado(Tabla,Columna,Valor),
     !.
 
-% Caso 3: diferencia de mayúsculas y minúsculas
+% Caso 3: diferencia de mayï¿½sculas y minï¿½sculas
 revisar_valor(
     Tabla,
     Columna,
@@ -196,7 +196,7 @@ coincide_patron(['%'|Resto], Texto) :-
 coincide_patron(['%'|Resto], [_|Texto]) :-
     coincide_patron(['%'|Resto], Texto).
 
-% Interpretar el símbolo _
+% Interpretar el sï¿½mbolo _
 coincide_patron(['_'|Resto], [_|Texto]) :-
     coincide_patron(Resto, Texto).
 
@@ -212,19 +212,6 @@ valor_coincidente(Tabla,Columna,Patron,Valor) :-
     valor_registrado(Tabla,Columna,Valor),
     atom(Valor),
     coincide_like(Patron, Valor).
-
-% Consultar todos los productos que coinciden
-setof(
-    Producto,
-    valor_coincidente(
-        precios,
-        nombre_producto,
-        'Papa %',
-        Producto
-    ),
-    R
-).
-
 
 % Revisar un patron
 revisar_like(_, Columna, _, []) :-
@@ -286,7 +273,7 @@ relacion_catalogo(
     producto_presentacion
 ).
 
-% Comprobar una relación dinámicamente
+% Comprobar una relaciï¿½n dinï¿½micamente
 relacion_registrada(
     Columna1,
     Valor1,

@@ -5,12 +5,12 @@
 :- ensure_loaded('aprendizaje.pl').
 
 % Equivalencias para normalizar vocales.
-equivalencia_caracter('á', a).
-equivalencia_caracter('é', e).
-equivalencia_caracter('í', i).
-equivalencia_caracter('ó', o).
-equivalencia_caracter('ú', u).
-equivalencia_caracter('ü', u).
+equivalencia_caracter('ï¿½', a).
+equivalencia_caracter('ï¿½', e).
+equivalencia_caracter('ï¿½', i).
+equivalencia_caracter('ï¿½', o).
+equivalencia_caracter('ï¿½', u).
+equivalencia_caracter('ï¿½', u).
 
 % Normalizar caracteres
 normalizar_caracter(Caracter, Normalizado) :-

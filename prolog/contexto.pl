@@ -75,7 +75,7 @@ obtener_restricciones(Condicion, Restricciones) :-
     ),
     sort(Lista, Restricciones).
 
-% Comprobar que una columna tiene un único valor restringido.
+% Comprobar que una columna tiene un ï¿½nico valor restringido.
 columna_restringida(Condicion, Columna) :-
     findall(
         Valor,
@@ -146,7 +146,7 @@ caracteristica_controlada(
     ).
 
 
-% Recorrer todas las características
+% Recorrer todas las caracterï¿½sticas
 % Caso base.
 caracteristicas_controladas(_, _, []).
 
@@ -183,7 +183,7 @@ presentacion_homogenea(
         Columnas
     ).
 
-% Añadir una excepción contextual.
+% Aï¿½adir una excepciï¿½n contextual.
 % E02 puede justificarse cuando las
 % presentaciones son homogeneas.
 

@@ -283,7 +283,7 @@ ajustar_resultados_intencion(
     append(R1, R2, Resultados).
 
 
-% Reconocer una compra hipotética específica
+% Reconocer una compra hipotï¿½tica especï¿½fica
 condicion_excepcion(
     compra_un_kilo_por_cotizacion,
     Pregunta
