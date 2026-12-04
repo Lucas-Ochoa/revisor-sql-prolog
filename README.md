@@ -39,6 +39,29 @@ Proyecto final de Programación Declarativa (ICC505), Universidad del Azuay, 202
 1\. ...
 
 
+\## Interfaz gráfica
+
+El proyecto dispone de una interfaz gráfica desarrollada con Python y Tkinter, utilizando PySwip para establecer la comunicación con SWI-Prolog.
+
+\## Ejecución
+
+Desde la raíz del repositorio, con el entorno virtual activado y las dependencias instaladas:
+
+```bash
+python interfaz/app.py
+```
+
+\## Funcionalidades
+
+\- Revisión semántica de consultas SQL.
+\- Análisis opcional de la pregunta original en español.
+\- Visualización de errores, advertencias y sugerencias.
+\- Aprendizaje de nuevos patrones de intención.
+\- Consulta y eliminación de patrones aprendidos.
+\- Persistencia del conocimiento mediante archivos Prolog.
+
+La interfaz gráfica se encarga exclusivamente de capturar datos, solicitar operaciones y presentar resultados. El análisis léxico, sintáctico, semántico y el aprendizaje se realizan en SWI-Prolog.
+
 
 \## Enlaces
 
