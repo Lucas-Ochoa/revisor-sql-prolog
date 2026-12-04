@@ -82,3 +82,19 @@ revisar_operacion_completa(Tabla, Operacion, Columna, Resultados) :-
         revisar_operacion(Tabla, Operacion, Columna, Resultado),
         Resultados
     ).
+
+
+% Predicado para revisar una comparacion entre dos columnas.
+revisar_comparacion(Tabla, Operacion, C1, C2,
+    resultado(error, Codigo, Descripcion, Sugerencia)) :-
+    error_comparacion(Tabla, Operacion, C1, C2, Codigo),
+    descripcion_error(Codigo, Descripcion, Sugerencia).
+
+
+% Recuperar todos los resultados de una comparacion.
+revisar_comparacion_completa(Tabla, Operacion, C1, C2, Resultados) :-
+    findall(
+        Resultado,
+        revisar_comparacion(Tabla, Operacion, C1, C2, Resultado),
+        Resultados
+    ).
