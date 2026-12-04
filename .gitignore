@@ -246,3 +246,6 @@ datos/procesados/*.db
 datos/procesados/*.db-journal
 datos/procesados/*.db-wal
 datos/procesados/*.db-shm
+
+# Copias de seguridad
+*~

@@ -281,3 +281,102 @@ ajustar_resultados_intencion(
         R2
     ),
     append(R1, R2, Resultados).
+
+
+% Reconocer una compra hipotética específica
+condicion_excepcion(
+    compra_un_kilo_por_cotizacion,
+    Pregunta
+) :-
+    normalizar_pregunta(
+        Pregunta,
+        Palabras
+    ),
+    contiene_patron(
+        [comprar, un, kilo],
+        Palabras
+    ),
+    contiene_patron(
+        [por, cada, cotizacion],
+        Palabras
+    ),
+    \+ contiene_patron(
+        [no],
+        Palabras
+    ),
+    \+ contiene_patron(
+        [sin],
+        Palabras
+    ).
+
+% Comprobar la estructura SQL
+consulta_compatible_excepcion(
+    consulta(
+        [funcion(sum, [columna(precio_kilo)])],
+        precios,
+        _,
+        [],
+        _
+    ),
+    sum,
+    precio_kilo,
+    compra_un_kilo_por_cotizacion
+).
+
+% Comprobar si existe una excepcion aplicable
+excepcion_aplicable(Pregunta, Consulta, e01) :-
+    excepcion_aprendida(
+        e01,
+        sum,
+        precio_kilo,
+        compra_un_kilo_por_cotizacion
+    ),
+    condicion_excepcion(
+        compra_un_kilo_por_cotizacion,
+        Pregunta
+    ),
+    consulta_compatible_excepcion(
+        Consulta,
+        sum,
+        precio_kilo,
+        compra_un_kilo_por_cotizacion
+    ).
+
+% Excepciones sobre resultados
+% Caso base
+aplicar_excepciones(_, _, [], []).
+
+% Caso recursivo
+aplicar_excepciones(
+    Pregunta,
+    Consulta,
+    [resultado(advertencia, Codigo, _, _)|Resto],
+    Resultados
+) :-
+    excepcion_aplicable(
+        Pregunta,
+        Consulta,
+        Codigo
+    ),
+    !,
+    aplicar_excepciones(
+        Pregunta,
+        Consulta,
+        Resto,
+        Resultados
+    ).
+
+
+% Caso recursivo sin excepcion
+aplicar_excepciones(
+    Pregunta,
+    Consulta,
+    [Resultado|Resto],
+    [Resultado|Resultados]
+) :-
+    aplicar_excepciones(
+        Pregunta,
+        Consulta,
+        Resto,
+        Resultados
+    ).

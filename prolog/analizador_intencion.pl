@@ -2,6 +2,8 @@
 
 :- encoding(utf8).
 
+:- ensure_loaded('aprendizaje.pl').
+
 % Equivalencias para normalizar vocales.
 equivalencia_caracter('á', a).
 equivalencia_caracter('é', e).
@@ -155,9 +157,17 @@ contiene_patron(Patron, [_|Resto]) :-
 
 
 % Identificar las intenciones de una pregunta
+% Patrones originales.
+patron_disponible(Intencion, Patron) :-
+    patron_intencion(Intencion, Patron).
+
+% Patrones adquiridos mediante aprendizaje.
+patron_disponible(Intencion, Patron) :-
+    patron_aprendido(Intencion, Patron).
+
 % Individual
 intencion_detectada(Palabras, Intencion) :-
-    patron_intencion(Intencion, Patron),
+    patron_disponible(Intencion, Patron),
 
     contiene_patron(
         Patron,

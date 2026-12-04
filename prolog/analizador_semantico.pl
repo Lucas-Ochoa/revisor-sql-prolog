@@ -47,7 +47,16 @@ revisar_sql(Pregunta,SQL,Resultados) :-
         ResultadosCorrespondencia,
         Lista
     ),
-    sort(Lista, Resultados).
+    aplicar_excepciones(
+        Pregunta,
+        Estructura,
+        Lista,
+        ResultadosAprendizaje
+    ),
+    sort(
+        ResultadosAprendizaje,
+        Resultados
+    ).
 
 % Revisar todos los componentes de una consulta.
 revisar_consulta(
