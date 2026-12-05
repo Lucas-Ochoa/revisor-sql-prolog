@@ -1,0 +1,157 @@
+# PROMPTS DE CHATGPT — PROYECTO PD7
+
+--------------------------------------------------
+PROMPT 01 – Interpretación de los requisitos
+--------------------------------------------------
+
+Necesito que me ayudes a interpretar los requisitos del documento del proyecto final de Programación Declarativa. El tema asignado a nuestro grupo es PD7, Revisor de SQL en Prolog.
+
+Explícame cuál es el objetivo principal del proyecto, qué conocimientos previos necesitamos y cuáles son las características obligatorias que debemos considerar durante su desarrollo.
+
+Además, ayúdame a establecer un plan de desarrollo organizado por etapas, tomando en cuenta los criterios de evaluación establecidos en la rúbrica.
+
+--------------------------------------------------
+PROMPT 02 – Evaluación del conjunto de datos
+--------------------------------------------------
+
+Para nuestro proyecto PD7 hemos seleccionado un conjunto de datos correspondiente al monitoreo de precios en mercados mayoristas del Ministerio de Agricultura y Ganadería del Ecuador.
+
+¿Cómo puedo determinar si este dataset es adecuado para desarrollar un revisor de errores semánticos en consultas SQL?
+
+Explícame qué aspectos debería revisar respecto a los atributos, tipos de datos, cantidad de registros, valores faltantes, posibles inconsistencias y significado de las variables.
+
+También quiero entender qué características debería tener el conjunto de datos para permitir la identificación de operaciones SQL que sean sintácticamente correctas, pero semánticamente incorrectas.
+
+--------------------------------------------------
+PROMPT 03 – Diccionario de datos
+--------------------------------------------------
+
+¿Qué aspectos se deben tomar en cuenta para desarrollar un diccionario de datos?
+
+Nuestro conjunto de datos contiene información sobre productos agrícolas, mercados mayoristas, provincias, cantones, fechas, unidades de medida, cantidades y precios.
+
+Explícame qué información debería documentar para cada atributo, considerando tanto su tipo de dato como su significado dentro del dominio.
+
+¿Qué diferencias existen entre documentar el tipo de almacenamiento de un atributo y documentar su significado semántico?
+
+--------------------------------------------------
+PROMPT 06 – Representación del conocimiento en Prolog
+--------------------------------------------------
+
+¿Cómo se pueden representar los atributos de un conjunto de datos y sus relaciones semánticas mediante hechos y reglas en Prolog?
+
+Necesito comprender cómo diferenciar el tipo de dato de una columna de su significado dentro del dominio. Por ejemplo, un identificador numérico no necesariamente representa una cantidad sobre la cual tenga sentido realizar operaciones aritméticas.
+
+Explícame mediante ejemplos cómo se pueden representar atributos, tipos semánticos, dominios y relaciones entre columnas.
+
+Además, explícame cómo utilizar este conocimiento para identificar operaciones SQL que puedan resultar incompatibles con el significado de los datos.
+
+--------------------------------------------------
+PROMPT 07 – Gramáticas DCG
+--------------------------------------------------
+
+¿Qué es una gramática DCG en Prolog y cómo funciona?
+
+Explícame desde lo más básico cómo se utilizan estas gramáticas para reconocer y procesar listas de elementos.
+
+Quiero entender cómo funcionan los terminales, los no terminales, la notación --> y el predicado phrase/2.
+
+También explícame mediante ejemplos cómo se pueden reconocer estructuras compuestas por diferentes elementos y cómo este concepto puede aplicarse al reconocimiento de los componentes léxicos y sintácticos de una sentencia SQL.
+
+--------------------------------------------------
+PROMPT 08 – Casos base y recursivos
+--------------------------------------------------
+
+Ayúdame a identificar posibles errores en los casos base y recursivos de los predicados que estamos desarrollando en Prolog.
+
+Necesito comprender cómo debe realizarse el recorrido de una lista de expresiones, cómo se procesa su primer elemento y cómo se continúa con los elementos restantes.
+
+Explícame cómo identificar problemas de terminación, llamadas recursivas incorrectas o resultados incompletos.
+
+Además, ayúdame a entender cómo comprobar el funcionamiento de un predicado recursivo utilizando listas vacías, listas con un solo elemento y listas con expresiones anidadas.
+
+--------------------------------------------------
+PROMPT 09 – Aprendizaje dinámico en Prolog
+--------------------------------------------------
+
+¿Qué diferencias existen entre utilizar asserta/1 y assertz/1 al incorporar nuevos conocimientos en una base de conocimiento dinámica de Prolog?
+
+Explícame cómo influye cada uno en el orden de inserción de los hechos y en el orden en que Prolog encuentra las soluciones mediante backtracking.
+
+Además, ¿qué implicaciones tendría utilizar cada uno de estos predicados si necesitamos guardar los conocimientos aprendidos en un archivo y recuperarlos posteriormente al reiniciar el programa?
+
+--------------------------------------------------
+PROMPT 10 – Resolución de errores de ejecución
+--------------------------------------------------
+
+Ayúdame a comprender los errores de ejecución que se presentan al trabajar con los archivos de nuestro proyecto en SWI-Prolog.
+
+Explícame cómo interpretar los mensajes de error y las advertencias que aparecen en la consola, especialmente aquellos relacionados con la sintaxis, la definición de predicados, la carga de archivos y la codificación de caracteres.
+
+Indícame cómo localizar las posibles causas de estos problemas y qué pruebas puedo realizar después de aplicar las correcciones para comprobar que los predicados funcionan correctamente.
+
+--------------------------------------------------
+PROMPT 11 – Diseño de la interfaz gráfica
+--------------------------------------------------
+
+Ayúdame con ideas para desarrollar una interfaz gráfica acorde con nuestro proyecto PD7, Revisor de SQL en Prolog.
+
+La interfaz se desarrollará en Python y deberá permitir la comunicación con SWI-Prolog. Toda la lógica de revisión semántica y aprendizaje debe permanecer en Prolog.
+
+Necesito ideas sobre cómo distribuir los campos para ingresar una pregunta en español, introducir una sentencia SQL y visualizar los resultados de la revisión.
+
+También quiero considerar una sección que permita gestionar los conocimientos aprendidos por el sistema.
+
+¿Qué componentes gráficos y distribución de elementos serían adecuados para que la aplicación resulte sencilla de utilizar?
+
+--------------------------------------------------
+PROMPT 12 – Evaluación del rendimiento
+--------------------------------------------------
+
+¿Cómo puedo evaluar el rendimiento de un sistema de detección de errores semánticos en consultas SQL?
+
+Disponemos de un conjunto experimental de consultas generadas mediante inteligencia artificial, una clasificación manual de las consultas y los resultados obtenidos por nuestro revisor desarrollado en Prolog.
+
+Explícame cómo construir una matriz de confusión y cómo identificar los verdaderos positivos, verdaderos negativos, falsos positivos y falsos negativos.
+
+También necesito comprender cómo se calculan e interpretan la exactitud, precisión, sensibilidad, F1-score y tasa de falsas alarmas.
+
+¿Cómo podemos comparar diferentes configuraciones del revisor, considerando que el sistema puede generar errores y advertencias?
+
+Además, explícame cómo establecer una línea base fundamentada únicamente en la ejecución de las consultas SQL y cómo organizar el procedimiento de evaluación mediante scripts que procesen los archivos CSV de resultados.
+
+--------------------------------------------------
+PROMPT 13 – Referencias académicas
+--------------------------------------------------
+
+Ayúdame a identificar posibles referencias académicas relacionadas con nuestro proyecto de revisión semántica de consultas SQL mediante programación declarativa.
+
+Necesito referencias relacionadas con los siguientes temas:
+
+- Programación lógica y Prolog.
+- Representación del conocimiento.
+- Generación de consultas SQL mediante inteligencia artificial.
+- Sistemas Text-to-SQL.
+- Detección de errores semánticos en consultas SQL.
+- Evaluación de consultas SQL generadas automáticamente.
+
+Prioriza artículos científicos, libros académicos y publicaciones de conferencias reconocidas.
+
+Incluye, cuando estén disponibles, los autores, título, año de publicación, DOI o ISBN, de manera que podamos verificar posteriormente la existencia y pertinencia de cada referencia.
+
+--------------------------------------------------
+PROMPT 14 – Representación gráfica de los resultados
+--------------------------------------------------
+
+¿Qué figuras puedo elaborar para facilitar la interpretación de los resultados experimentales de nuestro proyecto PD7?
+
+Contamos con archivos CSV que contienen las clasificaciones manuales, los resultados del revisor semántico, las matrices de confusión y las métricas obtenidas mediante diferentes configuraciones experimentales.
+
+Necesito propuestas de representaciones gráficas que permitan visualizar:
+
+- La distribución de las consultas según su clasificación manual.
+- La comparación de las métricas entre las configuraciones experimentales.
+- Los verdaderos positivos, verdaderos negativos, falsos positivos y falsos negativos.
+- La comparación del rendimiento de nuestra solución con la línea base.
+
+Explícame qué tipo de gráfico resulta adecuado para cada caso, qué información debería aparecer en sus ejes y cómo organizar los elementos para facilitar su interpretación dentro de un artículo académico.
