@@ -2,6 +2,8 @@
 
 :- ensure_loaded('conocimiento.pl').
 
+% --------------------------------------------------------------------------------------
+
 % Para E01: Suma de precios que requiere justificacion.
 advertencia_semantica(Tabla, sum, Columna, e01) :-
     columna_precio(Tabla, Columna).
@@ -16,7 +18,7 @@ advertencia_semantica(Tabla, Operacion, Columna, e02) :-
 advertencia_semantica(Tabla, sum, Columna, e03) :-
     tipo_semantico(Tabla, Columna, peso_presentacion).
 
-% Para E04: Operaciones aritm�ticas injustificadas sobre
+% Para E04: Operaciones aritméticas injustificadas sobre
 % identificadores. error_semantico(Tabla, Operacion, Columna, Codigo).
 error_semantico(Tabla, Operacion, Columna, e04) :-
     aritmetica(Operacion),
@@ -30,7 +32,7 @@ error_comparacion(Tabla, Operacion, Columna1, Columna2, e05) :-
     dominio_columna(Tabla, Columna2, Dominio2),
     dominios_incompatibles(Dominio1, Dominio2).
 
-
+% --------------------------------------------------------------------------------------
 
 % Para que el usuario vea el error y el codigo del mismo
 % descripcion_error(Codigo, Descripcion, Sugerencia).
@@ -84,7 +86,6 @@ revisar_operacion_completa(Tabla, Operacion, Columna, Resultados) :-
         revisar_operacion(Tabla, Operacion, Columna, Resultado),
         Resultados
     ).
-
 
 % Predicado para revisar una comparacion entre dos columnas.
 revisar_comparacion(Tabla, Operacion, C1, C2,

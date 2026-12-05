@@ -498,5 +498,5 @@ El detalle de la asistencia recibida se documenta en el anexo correspondiente de
 
 - Repositorio: https://github.com/Lucas-Ochoa/revisor-sql-prolog
 - Dataset original: https://drive.google.com/drive/folders/1mTpF6HLOtkDVSR_whjYBY3q2HjYvbN4m?usp=sharing
-- Artículo científico: Pendiente.
+- Carpeta de Google Drive: Pendiente.
 - Video de demostración: Pendiente.
