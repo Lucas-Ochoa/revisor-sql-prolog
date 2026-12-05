@@ -238,14 +238,14 @@ datos/originales/*.csv
 .vscode/
 
 # Dataset original
-datos/originales/*.csv
+# datos/originales/*.csv
 
 # Dataset procesado
-datos/procesados/*.csv
-datos/procesados/*.db
-datos/procesados/*.db-journal
-datos/procesados/*.db-wal
-datos/procesados/*.db-shm
+#datos/procesados/*.csv
+#datos/procesados/*.db
+#datos/procesados/*.db-journal
+#datos/procesados/*.db-wal
+#datos/procesados/*.db-shm
 
 # Copias de seguridad
 *~
